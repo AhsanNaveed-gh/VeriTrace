@@ -1,0 +1,35 @@
+@baseUrl = http://localhost:5251
+@token = {{login.response.body.token}}
+@newestId = {{allEvidence.response.body.$[0].id}}
+
+### 1. Login as judge
+# @name login
+POST {{baseUrl}}/api/v1/auth/token
+Content-Type: application/json
+
+{
+  "username": "judge",
+  "password": "Judge123!"
+}
+
+### 2. Trigger a NEW Honeypot Attack (GET with SQLi query payload)
+GET {{baseUrl}}/api/v1/honeypot/internal-database-backup?file=backup.sql' OR 1=1 --
+User-Agent: sqlmap/1.7
+
+### 3. Anchor the New Chain Head to Sepolia
+POST {{baseUrl}}/api/v1/evidence/anchor-integrity
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 4. Fetch All Evidence
+# @name allEvidence
+GET {{baseUrl}}/api/v1/evidence/all
+Authorization: Bearer {{token}}
+
+### 5. Verify Hash + ECDSA Signature (Run before AND after restarting Kestrel)
+GET {{baseUrl}}/api/v1/evidence/{{newestId}}/verify
+Authorization: Bearer {{token}}
+
+### 6. Download Forensic PDF Report
+GET {{baseUrl}}/api/v1/evidence/{{newestId}}/pdf
+Authorization: Bearer {{token}}

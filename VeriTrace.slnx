@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VeriTrace.API/VeriTrace.API.csproj" />
+    <Project Path="src/VeriTrace.Domain/VeriTrace.Domain.csproj" />
+    <Project Path="src/VeriTrace.Infrastructure/VeriTrace.Infrastructure.csproj" />
+  </Folder>
+</Solution>

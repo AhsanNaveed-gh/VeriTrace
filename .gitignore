@@ -1,0 +1,22 @@
+# .NET build & IDE artifacts
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Secrets & local configs (CRITICAL)
+**/appsettings.Development.json
+**/*.bak
+*.pem
+*.key
+.env
+.env.*
+
+# Node / React
+**/node_modules/
+src/veritrace-ui/build/
+
+# Python
+__pycache__/
+*.pyc
